@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { FiClipboard, FiPackage, FiPlusCircle } from 'react-icons/fi';
+import { FiClipboard, FiPackage, FiPlusCircle, FiCreditCard, FiTrendingUp } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { getMyApplication } from '../features/vendor/vendorApi';
+import VendorDashboardOverview from '../features/dashboard/VendorDashboardOverview';
 
 const actions = [
   {
@@ -22,6 +23,18 @@ const actions = [
     title: 'Add a product',
     text: 'Create a new product, then add variants and images.',
   },
+  {
+    to: '/vendor/earnings', 
+    icon: FiTrendingUp, title: 'Earnings', 
+    text: 'See what you earned on each delivered order.'
+  },
+  {
+    to: '/vendor/payouts', 
+    icon: FiCreditCard, 
+    title: 'Payouts', 
+    text: 'Track the transfers made to you.'
+  }
+
 ];
 
 export default function VendorDashboardPage() {
@@ -30,7 +43,7 @@ export default function VendorDashboardPage() {
   useEffect(() => {
     getMyApplication()
       .then((app) => setStoreName(app.storeName))
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   return (
@@ -38,6 +51,9 @@ export default function VendorDashboardPage() {
       <h1 className="text-2xl font-bold text-gray-900">{storeName || 'Vendor dashboard'}</h1>
       <p className="mt-1 text-sm text-gray-500">Manage your catalog and orders from here.</p>
 
+      <div className="mb-10">
+        <VendorDashboardOverview />
+      </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {actions.map(({ to, icon: Icon, title, text }) => (
           <Link

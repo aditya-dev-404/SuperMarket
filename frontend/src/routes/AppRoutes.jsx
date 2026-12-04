@@ -28,6 +28,10 @@ import VendorProductsPage from '../pages/VendorProductsPage';
 import VerifyEmailPage from '../pages/VerifyEmailPage';
 import WishlistPage from '../pages/WishlistPage';
 import ProtectedRoute from './ProtectedRoute';
+import AdminDashboardPage from '../pages/AdminDashboardPage';
+import AdminPayoutsPage from '../pages/AdminPayoutsPage';
+import VendorEarningsPage from '../pages/VendorEarningsPage';
+import VendorPayoutsPage from '../pages/VendorPayoutsPage';
 
 export default function AppRoutes() {
   return (
@@ -70,12 +74,16 @@ export default function AppRoutes() {
           <Route path="vendor/products/:id/edit" element={<VendorProductFormPage />} />
           <Route path="vendor/orders" element={<VendorOrdersPage />} />
           <Route path="vendor/orders/:subOrderId" element={<VendorOrderDetailPage />} />
+          <Route path="vendor/earnings" element={<VendorEarningsPage />} />
+          <Route path="vendor/payouts" element={<VendorPayoutsPage />} />
         </Route>
 
         {/* Admin */}
         <Route element={<ProtectedRoute roles={['ADMIN']} />}>
           <Route path="admin/vendor-applications" element={<AdminVendorApplicationsPage />} />
           <Route path="admin/categories" element={<AdminCategoriesPage />} />
+          <Route path="admin/dashboard" element={<AdminDashboardPage />} />
+          <Route path="admin/payouts" element={<AdminPayoutsPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

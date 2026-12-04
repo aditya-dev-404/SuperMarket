@@ -66,6 +66,8 @@ export default function Header() {
                   <NavLink to="/admin/categories" className={navLink}>
                     Categories
                   </NavLink>
+                  <NavLink to="/admin/dashboard" className={navLink}>Dashboard</NavLink>
+                  <NavLink to="/admin/payouts" className={navLink}>Payouts</NavLink>
                 </>
               )}
               <NavLink to="/orders" className={navLink}>
