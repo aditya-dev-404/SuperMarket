@@ -3,6 +3,7 @@ import { FiClipboard, FiPackage, FiPlusCircle, FiCreditCard, FiTrendingUp } from
 import { Link } from 'react-router-dom';
 import { getMyApplication } from '../features/vendor/vendorApi';
 import VendorDashboardOverview from '../features/dashboard/VendorDashboardOverview';
+import { FaStar } from 'react-icons/fa';
 
 const actions = [
   {
@@ -33,7 +34,13 @@ const actions = [
     icon: FiCreditCard, 
     title: 'Payouts', 
     text: 'Track the transfers made to you.'
-  }
+  },
+  { 
+    to: '/vendor/reviews', 
+    icon: FaStar, 
+    title: 'Reviews', 
+    text: 'See what customers say about your products' 
+  },
 
 ];
 

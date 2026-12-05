@@ -8,6 +8,7 @@ import { getProductBySlug } from '../features/catalog/storefront/storefrontApi';
 import { useVariantSelection } from '../features/catalog/storefront/useVariantSelection';
 import VariantSelector from '../features/catalog/storefront/VariantSelector';
 import WishlistButton from '../features/wishlist/WishlistButton';
+import ProductReviews from '../features/reviews/ProductReviews';
 
 const LOW_STOCK_THRESHOLD = 5;
 
@@ -126,6 +127,10 @@ function ProductView({ product }) {
             </section>
           )}
         </div>
+      </div>
+
+      <div className="mt-10 border-t border-gray-200 pt-8">
+        <ProductReviews productId={product.id} />
       </div>
     </div>
   );

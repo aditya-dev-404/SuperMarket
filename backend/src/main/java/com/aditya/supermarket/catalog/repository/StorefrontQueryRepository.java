@@ -11,6 +11,7 @@ import com.aditya.supermarket.catalog.dto.ProductSort;
 import com.aditya.supermarket.catalog.dto.StorefrontFiltersResponse;
 import com.aditya.supermarket.catalog.dto.StorefrontFiltersResponse.CategoryNode;
 import com.aditya.supermarket.common.dto.PagedResponse;
+import com.aditya.supermarket.review.config.ReviewProperties;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
@@ -53,9 +54,11 @@ public class StorefrontQueryRepository {
             """;
 
     private final JdbcClient jdbc;
+    private final ReviewProperties reviewProperties;
 
-    public StorefrontQueryRepository(JdbcClient jdbc) {
+    public StorefrontQueryRepository(JdbcClient jdbc, ReviewProperties reviewProperties) {
         this.jdbc = jdbc;
+        this.reviewProperties = reviewProperties;
     }
 
     // ---------------------------------------------------------------- list / search
@@ -127,7 +130,7 @@ public class StorefrontQueryRepository {
 
         // 4) one page of cards
         String select = """
-                SELECT p.id, p.name, p.slug,
+                SELECT p.id, p.name, p.slug, p.avg_rating, p.review_count,
                        agg.min_price, agg.max_price, agg.total_stock,
                        (SELECT pi.url FROM product_images pi
                          WHERE pi.product_id = p.id
@@ -138,6 +141,7 @@ public class StorefrontQueryRepository {
         Map<String, Object> pageParams = new HashMap<>(params);
         pageParams.put("limit", cr.pageSize());
         pageParams.put("offset", (long) cr.page() * cr.pageSize());
+        pageParams.put("minReviews", reviewProperties.topRatedMinCount());
 
         List<ProductCardResponse> cards = jdbc
             .sql(with + select + fromAndWhere + orderBy(cr.sort(), hasText) + " LIMIT :limit OFFSET :offset")
@@ -149,7 +153,9 @@ public class StorefrontQueryRepository {
                 rs.getBigDecimal("min_price"),
                 rs.getBigDecimal("min_price").compareTo(rs.getBigDecimal("max_price")) != 0,
                 rs.getString("image_url"),
-                rs.getLong("total_stock") > 0))
+                rs.getLong("total_stock") > 0,
+                rs.getBigDecimal("avg_rating"),
+                rs.getInt("review_count")))
             .list();
 
         return PagedResponse.of(cards, cr.page(), cr.pageSize(), total);
@@ -163,6 +169,9 @@ public class StorefrontQueryRepository {
             case PRICE_DESC -> " ORDER BY agg.min_price DESC, p.id DESC";
             case RELEVANCE -> " ORDER BY relevance DESC, p.id DESC";
             case NEWEST -> " ORDER BY p.created_at DESC, p.id DESC";
+            // products with at least :minReviews reviews are ranked first, the rest follow
+            case TOP_RATED -> " ORDER BY (p.review_count >= :minReviews) DESC,"
+                + " p.avg_rating DESC, p.review_count DESC, p.id DESC";
         };
     }
 

@@ -1,11 +1,13 @@
 import { FiImage } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
+import RatingBadge from '../../reviews/RatingBadge';
 import WishlistButton from '../../wishlist/WishlistButton';
 import { thumbnail } from './imageUrl';
 import { formatPrice } from './priceFormat';
 
 export default function ProductCard({ product }) {
-  const { id, slug, name, price, priceVaries, imageUrl, inStock } = product;
+  const { id, slug, name, price, priceVaries, imageUrl, inStock, averageRating, reviewCount } =
+    product;
 
   return (
     <div className="relative">
@@ -42,6 +44,12 @@ export default function ProductCard({ product }) {
         >
           {name}
         </h3>
+        {/* only lists whose API returns ratings show the badge (undefined elsewhere) */}
+        {reviewCount !== undefined && (
+          <div className="mt-1">
+            <RatingBadge averageRating={averageRating} reviewCount={reviewCount} />
+          </div>
+        )}
         <p className={`mt-1 text-sm ${inStock ? 'font-semibold text-gray-900' : 'text-gray-400'}`}>
           {priceVaries && <span className="font-normal text-gray-500">From </span>}
           {formatPrice(price)}

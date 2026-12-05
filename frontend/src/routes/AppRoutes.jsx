@@ -32,6 +32,9 @@ import AdminDashboardPage from '../pages/AdminDashboardPage';
 import AdminPayoutsPage from '../pages/AdminPayoutsPage';
 import VendorEarningsPage from '../pages/VendorEarningsPage';
 import VendorPayoutsPage from '../pages/VendorPayoutsPage';
+   import MyReviewsPage from '../pages/MyReviewsPage';
+   import VendorReviewsPage from '../pages/VendorReviewsPage';
+   import AdminReviewsPage from '../pages/AdminReviewsPage';
 
 export default function AppRoutes() {
   return (
@@ -59,6 +62,7 @@ export default function AppRoutes() {
           <Route path="orders/:orderId/pay" element={<MockPaymentPage />} />
           <Route path="orders/:orderId/success" element={<OrderSuccessPage />} />
           <Route path="account/addresses" element={<AddressesPage />} />
+          <Route path="my-reviews" element={<MyReviewsPage />} />
         </Route>
 
         {/* CUSTOMER applies; VENDOR is allowed in so the page can redirect them after activation */}
@@ -75,6 +79,7 @@ export default function AppRoutes() {
           <Route path="vendor/orders" element={<VendorOrdersPage />} />
           <Route path="vendor/orders/:subOrderId" element={<VendorOrderDetailPage />} />
           <Route path="vendor/earnings" element={<VendorEarningsPage />} />
+          <Route path="vendor/reviews" element={<VendorReviewsPage />} />
           <Route path="vendor/payouts" element={<VendorPayoutsPage />} />
         </Route>
 
@@ -84,6 +89,7 @@ export default function AppRoutes() {
           <Route path="admin/categories" element={<AdminCategoriesPage />} />
           <Route path="admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="admin/payouts" element={<AdminPayoutsPage />} />
+          <Route path="admin/reviews" element={<AdminReviewsPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

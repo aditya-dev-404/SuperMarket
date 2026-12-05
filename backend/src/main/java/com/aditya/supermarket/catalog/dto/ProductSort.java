@@ -10,7 +10,9 @@ public enum ProductSort {
     NEWEST,
     PRICE_ASC,
     PRICE_DESC,
-    RELEVANCE;
+    RELEVANCE,
+    /** Best average rating first; products with too few reviews are listed after the ranked ones. */
+    TOP_RATED;
 
     /** Lenient parse: unknown or blank values return {@code null} so the caller can pick a default. */
     public static ProductSort fromParam(String value) {

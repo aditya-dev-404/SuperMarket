@@ -68,10 +68,16 @@ export default function Header() {
                   </NavLink>
                   <NavLink to="/admin/dashboard" className={navLink}>Dashboard</NavLink>
                   <NavLink to="/admin/payouts" className={navLink}>Payouts</NavLink>
+                  <NavLink to="/admin/reviews" className={navLink}>
+                    Reviews
+                  </NavLink>
                 </>
               )}
               <NavLink to="/orders" className={navLink}>
                 My orders
+              </NavLink>
+              <NavLink to="/my-reviews" className={navLink}>
+                My reviews
               </NavLink>
               <NavLink to="/wishlist" aria-label="Wishlist" className={iconLink}>
                 <FiHeart className="h-5 w-5" aria-hidden="true" />
